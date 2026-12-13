@@ -439,7 +439,7 @@ library('gfoRmula')
 
 options(width=2000)
 id <- 'id'
-time_points <- 10
+time_points <- 4
 time_name <- 'time'
 basecovs <- c('X_1')
 covnames <- c('X_2', 'X_3', 'D', 'Y')

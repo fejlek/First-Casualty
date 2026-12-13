@@ -1,5 +1,5 @@
 # The First Casualty of Statistics: Part Thirty Eight
-<big>**Causal Survival Analysis V: Discrete-Time Survival Analysis I**</big>
+<big>**Causal Survival Analysis V: Discrete-Time Survival Analysis**</big>
 
 <br/>
 Jiří Fejlek
@@ -545,7 +545,7 @@ predC <- unlist(aggregate(predC ~ longProstRed$patno, FUN = cumprod)$predC, use.
 longProstRed$weights_cens <- 1/predC
 ```
 
-Next, we compute the weights for competing events.
+Next, we compute the weights for competing events. First, we fit the model.
 
 ``` r
 logit_compev_model <- glm(
