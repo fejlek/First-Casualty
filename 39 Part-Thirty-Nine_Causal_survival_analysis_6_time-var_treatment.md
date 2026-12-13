@@ -153,7 +153,7 @@ mean(Y_3)
     ## [1] 0.3165
 
 We will perform g-computation with the *gfoRmula* package (Lin et al.
-2019) to estimate the treatment effect. To perform g-computation, we
+2019) to estimate the treatment effect. First, we
 need to select the outcome model and the models for treatment assignment
 and covariates. Then, the package fits these models and uses them to
 simulate potential outcomes to estimate the treatment effect.
