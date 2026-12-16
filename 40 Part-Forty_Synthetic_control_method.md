@@ -138,31 +138,18 @@ sustained terrorist activity in the Basque region of Spain, which began
 in 1970.
 
 ``` r
+options(width=2000)
 basque <- read.csv('C:/Users/elini/Desktop/first casualty/basque.csv')
 head(basque)
 ```
 
-    ##   regionno     regionname year   gdpcap sec.agriculture sec.energy sec.industry
-    ## 1        1 Spain (Espana) 1955 2.354542              NA         NA           NA
-    ## 2        1 Spain (Espana) 1956 2.480149              NA         NA           NA
-    ## 3        1 Spain (Espana) 1957 2.603613              NA         NA           NA
-    ## 4        1 Spain (Espana) 1958 2.637104              NA         NA           NA
-    ## 5        1 Spain (Espana) 1959 2.669880              NA         NA           NA
-    ## 6        1 Spain (Espana) 1960 2.869966              NA         NA           NA
-    ##   sec.construction sec.services.venta sec.services.nonventa school.illit
-    ## 1               NA                 NA                    NA           NA
-    ## 2               NA                 NA                    NA           NA
-    ## 3               NA                 NA                    NA           NA
-    ## 4               NA                 NA                    NA           NA
-    ## 5               NA                 NA                    NA           NA
-    ## 6               NA                 NA                    NA           NA
-    ##   school.prim school.med school.high school.post.high popdens invest
-    ## 1          NA         NA          NA               NA      NA     NA
-    ## 2          NA         NA          NA               NA      NA     NA
-    ## 3          NA         NA          NA               NA      NA     NA
-    ## 4          NA         NA          NA               NA      NA     NA
-    ## 5          NA         NA          NA               NA      NA     NA
-    ## 6          NA         NA          NA               NA      NA     NA
+    ##   regionno     regionname year   gdpcap sec.agriculture sec.energy sec.industry sec.construction sec.services.venta sec.services.nonventa school.illit school.prim school.med school.high school.post.high popdens invest
+    ## 1        1 Spain (Espana) 1955 2.354542              NA         NA           NA               NA                 NA                    NA           NA          NA         NA          NA               NA      NA     NA
+    ## 2        1 Spain (Espana) 1956 2.480149              NA         NA           NA               NA                 NA                    NA           NA          NA         NA          NA               NA      NA     NA
+    ## 3        1 Spain (Espana) 1957 2.603613              NA         NA           NA               NA                 NA                    NA           NA          NA         NA          NA               NA      NA     NA
+    ## 4        1 Spain (Espana) 1958 2.637104              NA         NA           NA               NA                 NA                    NA           NA          NA         NA          NA               NA      NA     NA
+    ## 5        1 Spain (Espana) 1959 2.669880              NA         NA           NA               NA                 NA                    NA           NA          NA         NA          NA               NA      NA     NA
+    ## 6        1 Spain (Espana) 1960 2.869966              NA         NA           NA               NA                 NA                    NA           NA          NA         NA          NA               NA      NA     NA
 
 The variables in the model are as follows.
 
