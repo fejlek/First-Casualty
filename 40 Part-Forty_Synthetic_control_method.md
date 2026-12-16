@@ -1,25 +1,13 @@
----
-author: Jiří Fejlek
-bibliography: first_casualty.bib
-code_folding: hide
-date: 2025-15-02
-output:
-  md_document:
-    toc: true
-    variant: GFM
-title: "The First Casualty of Statistics: Part Forty"
----
+# The First Casualty of Statistics: Part Forty
+<big>**Synthetic Control Method**</big>
 
-- [Synthetic Control Method](#synthetic-control-method)
-- [Basque Dataset](#basque-dataset)
-  - [Synthetic Control for Basque
-    Region](#synthetic-control-for-basque-region)
-  - [Placebo Test](#placebo-test)
-- [References](#references)
+<br/>
+Jiří Fejlek
 
-Synthetic Control Method
+2026-12-16
+<br/>
 
-We discussed two main causal methods for analyzing longitudinal data in
+<br/> We discussed two main causal methods for analyzing longitudinal data in
 the past chapters: differences-in-differences based on the parallel
 trend assumption and the g-methods that rely on conditional
 exchangeability. The synthetic control method introduced in (Abadie and
@@ -39,7 +27,16 @@ outcomes when constructing the counterfactual since the fitting process
 uses only pretreatment data. This means that we do not need to peek at
 the results while specifying the model. And lastly, synthetic control is
 quite transparent about how much each control unit contributes to the
-counterfactual due to the explicit computation of weights.
+counterfactual due to the explicit computation of weights. <br/>
+
+## Table of Contents
+
+- [Synthetic Control Method](#synthetic-control-method)
+- [Basque Dataset](#basque-dataset)
+  - [Synthetic Control for Basque
+    Region](#synthetic-control-for-basque-region)
+  - [Placebo Test](#placebo-test)
+- [References](#references)
 
 ``` r
 library(tidyr)
@@ -190,7 +187,7 @@ Let us plot the evolution of GDP per capita for each region.
 
 ``` r
 ggplot(basque %>%  filter(regionno != 1), aes(x = year, y = gdpcap, group = regionname)) +
-  geom_vline(xintercept = 1970, linetype = "dashed", color = 'black') +
+  geom_vline(xintercept = 1969, linetype = "dashed", color = 'black') +
   geom_line(
     data = ~ filter(.x, regionno != '17'),
     color = "gray80",
