@@ -192,9 +192,9 @@ ggplot(basque %>%  filter(regionno != 1), aes(x = year, y = gdpcap, group = regi
 ![](Part-Forty_files/figure-GFM/unnamed-chunk-3-1.png)<!-- -->
 
 We see that the GDP path for the Basque region is somewhat similar to
-other regions. To determine how much the GDP was affected by the
+other regions. To determine the extent to which GDP was affected by the
 terrorist attack that began in 1970, we will estimate a counterfactual
-using data from the other Spanish regions.
+using data from other Spanish regions.
 
 ### Synthetic Control for Basque Region
 
@@ -251,29 +251,26 @@ synth.out <- synth(data_synth)
 Let us check the weights.
 
 ``` r
-data.frame(
-  region = unique(basque$regionname[basque$regionno != 1 & basque$regionno != 17]),
-  weights = synth.out$solution.w
-)
+print(synth.tab(synth.res  = synth.out, dataprep.res = data_synth)$tab.w)
 ```
 
-    ##                          region     w.weight
-    ## 2                     Andalucia 5.703434e-09
-    ## 3                        Aragon 8.473038e-09
-    ## 4        Principado De Asturias 2.751078e-07
-    ## 5              Baleares (Islas) 2.659182e-09
-    ## 6                      Canarias 1.214316e-08
-    ## 7                     Cantabria 4.081920e-07
-    ## 8               Castilla Y Leon 8.411746e-09
-    ## 9            Castilla-La Mancha 1.657424e-08
-    ## 10                     Cataluna 8.508162e-01
-    ## 11         Comunidad Valenciana 5.850010e-08
-    ## 12                  Extremadura 8.027746e-09
-    ## 13                      Galicia 2.228218e-08
-    ## 14        Madrid (Comunidad De) 1.491830e-01
-    ## 15           Murcia (Region de) 1.356218e-08
-    ## 16 Navarra (Comunidad Foral De) 1.779755e-08
-    ## 18                   Rioja (La) 2.537137e-08
+    ##    w.weights                   unit.names unit.numbers
+    ## 2      0.000                    Andalucia            2
+    ## 3      0.000                       Aragon            3
+    ## 4      0.000       Principado De Asturias            4
+    ## 5      0.000             Baleares (Islas)            5
+    ## 6      0.000                     Canarias            6
+    ## 7      0.000                    Cantabria            7
+    ## 8      0.000              Castilla Y Leon            8
+    ## 9      0.000           Castilla-La Mancha            9
+    ## 10     0.851                     Cataluna           10
+    ## 11     0.000         Comunidad Valenciana           11
+    ## 12     0.000                  Extremadura           12
+    ## 13     0.000                      Galicia           13
+    ## 14     0.149        Madrid (Comunidad De)           14
+    ## 15     0.000           Murcia (Region de)           15
+    ## 16     0.000 Navarra (Comunidad Foral De)           16
+    ## 18     0.000                   Rioja (La)           18
 
 We see that the counterfactual was constructed from only two regions:
 Cataluña and Madrid. We can check that this is because Catalonia and
@@ -284,82 +281,127 @@ Madrid have the most similar economies to the Basque Country.
 apply(basque[basque$regionno == 17,4:17],2,mean, na.rm = TRUE)
 ```
 
-    ##                gdpcap       sec.agriculture            sec.energy 
-    ##              6.653371              6.844000              4.106000 
-    ##          sec.industry      sec.construction    sec.services.venta 
-    ##             45.082000              6.150000             33.754000 
-    ## sec.services.nonventa          school.illit           school.prim 
-    ##              4.072000             39.888465           1031.742299 
-    ##            school.med           school.high      school.post.high 
-    ##             90.358668             25.727525             13.479720 
-    ##               popdens                invest 
-    ##            246.889999             19.950259
+    ##                gdpcap       sec.agriculture            sec.energy          sec.industry      sec.construction    sec.services.venta sec.services.nonventa          school.illit           school.prim            school.med           school.high      school.post.high               popdens                invest 
+    ##              6.653371              6.844000              4.106000             45.082000              6.150000             33.754000              4.072000             39.888465           1031.742299             90.358668             25.727525             13.479720            246.889999             19.950259
 
 ``` r
 # Cataluna
 apply(basque[basque$regionno == 10,4:17],2,mean, na.rm = TRUE)
 ```
 
-    ##                gdpcap       sec.agriculture            sec.energy 
-    ##               6.95200               6.93600               2.88000 
-    ##          sec.industry      sec.construction    sec.services.venta 
-    ##              40.05600               6.70600              39.06800 
-    ## sec.services.nonventa          school.illit           school.prim 
-    ##               4.35600             277.93524            2883.36174 
-    ##            school.med           school.high      school.post.high 
-    ##             215.16548              63.60831              32.37461 
-    ##               popdens                invest 
-    ##             153.12000              19.21998
+    ##                gdpcap       sec.agriculture            sec.energy          sec.industry      sec.construction    sec.services.venta sec.services.nonventa          school.illit           school.prim            school.med           school.high      school.post.high               popdens                invest 
+    ##               6.95200               6.93600               2.88000              40.05600               6.70600              39.06800               4.35600             277.93524            2883.36174             215.16548              63.60831              32.37461             153.12000              19.21998
 
 ``` r
 # Madrid
 apply(basque[basque$regionno == 14,4:17],2,mean, na.rm = TRUE)
 ```
 
-    ##                gdpcap       sec.agriculture            sec.energy 
-    ##              7.423216              1.864000              2.074000 
-    ##          sec.industry      sec.construction    sec.services.venta 
-    ##             23.834000              8.358000             52.714000 
-    ## sec.services.nonventa          school.illit           school.prim 
-    ##             11.162000            133.158962           1856.074280 
-    ##            school.med           school.high      school.post.high 
-    ##            269.961647             62.458658             57.704985 
-    ##               popdens                invest 
-    ##            442.450012             15.030460
+    ##                gdpcap       sec.agriculture            sec.energy          sec.industry      sec.construction    sec.services.venta sec.services.nonventa          school.illit           school.prim            school.med           school.high      school.post.high               popdens                invest 
+    ##              7.423216              1.864000              2.074000             23.834000              8.358000             52.714000             11.162000            133.158962           1856.074280            269.961647             62.458658             57.704985            442.450012             15.030460
+
+We can also check which covariates were deemed important and how similar
+the “synthetic” Basque region is to the true Basque region.
+
+``` r
+print(synth.tab(synth.res  = synth.out, dataprep.res = data_synth)$tab.v)
+```
+
+    ##                                         v.weights
+    ## school.illit                            0.002    
+    ## school.prim                             0.002    
+    ## school.med                              0.004    
+    ## school.high                             0        
+    ## school.post.high                        0.007    
+    ## invest                                  0.005    
+    ## special.gdpcap.1960.1969                0.187    
+    ## special.sec.agriculture.1961.1969       0.122    
+    ## special.sec.energy.1961.1969            0.054    
+    ## special.sec.industry.1961.1969          0.09     
+    ## special.sec.construction.1961.1969      0.002    
+    ## special.sec.services.venta.1961.1969    0.045    
+    ## special.sec.services.nonventa.1961.1969 0.094    
+    ## special.popdens.1969                    0.381    
+    ## special.invest.1964.1969                0.005
+
+``` r
+print(synth.tab(synth.res  = synth.out, dataprep.res = data_synth)$tab.pred)
+```
+
+    ##                                          Treated Synthetic Sample Mean
+    ## school.illit                              39.888   256.337     170.786
+    ## school.prim                             1031.742  2730.106    1127.186
+    ## school.med                                90.359   223.340      76.260
+    ## school.high                               25.728    63.437      24.235
+    ## school.post.high                          13.480    36.153      13.478
+    ## invest                                    24.647    21.583      21.424
+    ## special.gdpcap.1960.1969                   5.285     5.271       3.581
+    ## special.sec.agriculture.1961.1969          6.844     6.179      21.353
+    ## special.sec.energy.1961.1969               4.106     2.760       5.310
+    ## special.sec.industry.1961.1969            45.082    37.636      22.425
+    ## special.sec.construction.1961.1969         6.150     6.952       7.276
+    ## special.sec.services.venta.1961.1969      33.754    41.104      36.528
+    ## special.sec.services.nonventa.1961.1969    4.072     5.371       7.111
+    ## special.popdens.1969                     246.890   196.283      99.414
+    ## special.invest.1964.1969                  24.647    21.583      21.424
 
 Let’s plot the synthetic control counterfactual for the Basque.
 
 ``` r
-path.plot(dataprep.res = data_synth, synth.res = synth.out,Xlab="Year",Ylab="GDP Per Capita")
+path.plot(dataprep.res = data_synth, synth.res = synth.out, Xlab="Year", Ylab="GDP Per Capita", Main = "Actual vs Synthetic GDP for Basque")
 abline(v=1969,lty=2,col="blue")
-title("Actual vs Synthetic GDP for Basque")
 ```
 
-![](Part-Forty_files/figure-GFM/unnamed-chunk-10-1.png)<!-- -->
+![](Part-Forty_files/figure-GFM/unnamed-chunk-12-1.png)<!-- -->
+
+``` r
+gaps.plot(dataprep.res = data_synth, synth.res = synth.out, Xlab="Year", Ylab="GDP Per Capita", Main = "GDP Gap for Basque")
+abline(v=1969,lty=2,col="blue")
+```
+
+![](Part-Forty_files/figure-GFM/unnamed-chunk-13-1.png)<!-- -->
 
 We see that the counterfactual suggests that the terrorist attacks
 caused a decrease in GDP. Crucially, we also observe that the
 pre-treatment counterfactual is very close to the observed trajectory,
 which is necessary for the synthetic control method to be reliable.
 
-### Placebo Test
-
-One major disadvantage of the synthetic control method is that it only
-provides the point estimates of the counterfactual. So it is hard to
-assess whether the observed difference is large or small given the
-amount of data we have available.
-
-The standard approach to assess the variability in the data is the
-placebo test, in which we treat control (donor) units as treated and
-repeat the synthetic control method.
+One major disadvantage of the original synthetic control method is that
+it only provides the point estimates of the counterfactual. This makes
+it hard to assess whether the observed difference is large or small
+given the amount of data we have available. To alleviate this issue, the
+package *Synth* provides two interval estimates: one based on the
+assumption of i.i.d. Gaussian residuals and the second using conformal
+prediction intervals (Chernozhukov et al. 2021), both estimated from the
+pre-treatment residuals.
 
 ``` r
-library('SCtools')
-placebo <- generate.placebos(dataprep.out = data_synth, synth.out = synth.out, strategy = "multisession")
-plot_placebos(placebo)
+gaussian_int <- synth_inference(synth.res = synth.out, dataprep.res = data_synth, method = "parametric", alpha = 0.1)
+plot(gaussian_int)
 ```
 
-![](Part-Forty_files/figure-GFM/unnamed-chunk-11-1.png)<!-- -->
+![](Part-Forty_files/figure-GFM/unnamed-chunk-14-1.png)<!-- -->
+
+``` r
+conformal_int <- synth_inference(synth.res = synth.out, dataprep.res = data_synth, method = "conformal", alpha = 0.1)
+plot(conformal_int)
+```
+
+![](Part-Forty_files/figure-GFM/unnamed-chunk-15-1.png)<!-- -->
+
+### Placebo Test
+
+The standard approach to assess the significance of the treatment effect
+estimated by the synthetic control method is the placebo test, in which
+we treat control (donor) units as treated and repeat the synthetic
+control method.
+
+``` r
+placebo <- synth_placebos(dataprep.res = data_synth, synth.res = synth.out, parallel = TRUE)
+plot(placebo)
+```
+
+![](Part-Forty_files/figure-GFM/unnamed-chunk-16-1.png)<!-- -->
 
 We see that the synthetic control for the Basque Country is not that
 different from the synthetic controls for the control units. To assess
@@ -369,42 +411,32 @@ poor due to the lack of pre-treatment fit, we will look at mean squared
 prediction error ratios (post-treatment divided by pre-treatment).
 
 ``` r
-mspe.test(placebo)
+synth_mspe_test(placebo)
 ```
 
-    ## $p.val
-    ## [1] 0.5294118
+    ## $mspe_ratio_treated
+    ## [1] 55.6453
     ## 
-    ## $test
-    ##     MSPE.ratios                         unit
-    ## 1   431.2272383                    Andalucia
-    ## 2   110.1950235                       Aragon
-    ## 3  3015.8363186       Principado De Asturias
-    ## 4    19.3382189             Baleares (Islas)
-    ## 5    52.2814355                     Canarias
-    ## 6   538.5341072                    Cantabria
-    ## 7    40.6203238              Castilla Y Leon
-    ## 8    39.9480100           Castilla-La Mancha
-    ## 9    32.1091763                     Cataluna
-    ## 10  119.3991522         Comunidad Valenciana
-    ## 11    6.4615021                  Extremadura
-    ## 12   85.0740561                      Galicia
-    ## 13    0.1558444        Madrid (Comunidad De)
-    ## 14   58.7615448           Murcia (Region de)
-    ## 15  165.4340754 Navarra (Comunidad Foral De)
-    ## 16   55.0373460                   Rioja (La)
-    ## 17   55.6453040  Basque Country (Pais Vasco)
+    ## $mspe_ratios_placebos
+    ##                    Andalucia                       Aragon       Principado De Asturias             Baleares (Islas)                     Canarias                    Cantabria              Castilla Y Leon           Castilla-La Mancha                     Cataluna         Comunidad Valenciana                  Extremadura                      Galicia        Madrid (Comunidad De)           Murcia (Region de) Navarra (Comunidad Foral De)                   Rioja (La) 
+    ##                   15.8113306                  163.0894686                 1070.2536819                   39.1931855                   53.2975918                 1647.3284557                   39.8248820                   17.6972288                  326.9284053                  133.8477015                    6.4615093                  125.1818295                    0.1556972                   65.2084795                   45.2113686                   55.1349766 
+    ## 
+    ## $pvalue
+    ## [1] 0.4705882
+    ## 
+    ## $n_valid_placebos
+    ## [1] 16
 
 ``` r
-mspe_plot(placebo)
+synth_mspe_plot(placebo)
 ```
 
-![](Part-Forty_files/figure-GFM/unnamed-chunk-13-1.png)<!-- -->
+![](Part-Forty_files/figure-GFM/unnamed-chunk-18-1.png)<!-- -->
 
 The p-value of the formal test equals the rank of the treated unit among
 the MSPE ratios. We see that the value for the Basque Country does not
-stand out much; i.e., the evidence is very weak. A big contributing
-factor here is that we have only 16 control units.
+stand out much; i.e., the evidence is very weak in this regard. A big
+contributing factor here is that we have only 16 control units.
 
 ## References
 
@@ -424,6 +456,15 @@ Statistical Association* 105 (490): 493–505.
 Abadie, Alberto, and Javier Gardeazabal. 2003. “The Economic Costs of
 Conflict: A Case Study of the Basque Country.” *American Economic
 Review* 93 (1): 113–32.
+
+</div>
+
+<div id="ref-chernozhukov2021exact" class="csl-entry">
+
+Chernozhukov, Victor, Kaspar Wüthrich, and Yinchu Zhu. 2021. “An Exact
+and Robust Conformal Inference Method for Counterfactual and Synthetic
+Controls.” *Journal of the American Statistical Association* 116 (536):
+1849–64.
 
 </div>
 
