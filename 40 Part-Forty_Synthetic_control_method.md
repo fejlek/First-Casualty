@@ -367,10 +367,8 @@ pre-treatment counterfactual is very close to the observed trajectory,
 which is necessary for the synthetic control method to be reliable.
 
 One major disadvantage of the original synthetic control method is that
-it only provides the point estimates of the counterfactual. This makes
-it hard to assess whether the observed difference is large or small
-given the amount of data we have available. To alleviate this issue, the
-package *Synth* provides two interval estimates: one based on the
+it only provides the point estimates of the counterfactual. To alleviate 
+this issue, the package *Synth* provides two interval estimates: one based on the
 assumption of i.i.d. Gaussian residuals and the second using conformal
 prediction intervals (Chernozhukov et al. 2021), both estimated from the
 pre-treatment residuals.
