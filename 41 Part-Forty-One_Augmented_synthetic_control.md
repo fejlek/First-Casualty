@@ -35,8 +35,7 @@ extrapolation into the estimate. <br/>
 
 - [Kansas Dataset](#kansas-dataset)
 - [Synthetic Control Method](#synthetic-control-method)
-- [Augmented Synthetic Control
-  Method](#augmented-synthetic-control-method)
+- [Augmented Synthetic Control](#augmented-synthetic-control)
 - [References](#references)
 
 
@@ -237,7 +236,7 @@ Since the match of pre-treatment outcomes is far from perfect, the
 estimated post-treatment synthetic counterfactuals could be
 significantly biased.
 
-## Augmented Synthetic Control Method
+## Augmented Synthetic Control
 
 To improve the accuracy of pre-treatment matching, we will employ the
 augmented synthetic control method from (Ben-Michael et al. 2021). The
@@ -245,7 +244,7 @@ augmented synthetic controls are given as
 ``` math
 \hat Y_{1,t}^\text{aug} = \sum_{j \neq 1} w_j^* Y_{j,t} + \left( \hat Y_{1,T} - \sum_{j \neq 1} w_j^* \hat Y_{j,t}\right) =  \hat Y_{1,T} + \sum_{j \neq 1} w_j^* \left(Y_{j,t}-\hat Y_{j,t} \right),
 ```
-where $`w_^*`$ denotes the standard synthetic control weights and
+where $`w^*`$ denotes the standard synthetic control weights and
 $`\hat Y`$ denotes modeled outcomes. Consequently, the augmented
 synthetic control method is the synthetic control method adjusted with
 outcome regression, analogous to the doubly robust methods we know from
