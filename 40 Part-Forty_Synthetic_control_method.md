@@ -58,7 +58,7 @@ library(cobalt)
 
 Let us describe the original synthetic control method by (Abadie and
 Gardeazabal 2003) and (Abadie et al. 2010). Let $`Y_{j,t}`$ denote the
-outcome for the \$ j\$-th unit at time $`t = 1, \ldots, T`$. Let
+outcome for the $`j`$-th unit at time $`t = 1, \ldots, T`$. Let
 $`j = 1`$ denote the unit from the treated group, and let the remaining
 units be from the control group. The synthetic control estimator of the
 treatment effect for the treated unit at $`t \geq T_0`$ is (Cunningham
