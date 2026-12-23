@@ -285,7 +285,7 @@ summary(twfe_es)
     ##                  Within R2: 0.002744
 
 ``` r
-iplot(twfe_es, c
+iplot(twfe_es,
       main = "Event Study",
       xlab = "Period",
       ylab = "Beta_l")

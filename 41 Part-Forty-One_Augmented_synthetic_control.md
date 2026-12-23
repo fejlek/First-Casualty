@@ -289,7 +289,7 @@ weights will shift far away from the convex weights $`w^*`$.
 This brings us to the second observation. Some weights can be negative;
 hence, the synthetic control can lie outside the convex hull of donors.
 How much the solution can deviate from the convex hull depends on the
-size of the ridge penalty
+size of the penalty
 $`\frac{1}{2\lambda^\text{ridge}} \Vert X_1 - X_{-1} w \Vert^2_2`$. This
 also means that if the exact balance is possible, the penalty will be
 zero and the augmented weights will coincide with $`w^*`$.
