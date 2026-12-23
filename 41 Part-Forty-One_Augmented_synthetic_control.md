@@ -131,7 +131,7 @@ Let us first use the standard synthetic control method from the previous
 part. We will use the package augsynth
 (<https://github.com/ebenmichael/augsynth>), which also allows us to
 estimate the augmented synthetic control method we will introduce in a
-bit. In addition, we will match on pre-treatment outcomes, i.e., using
+bit. In addition, we will match only on pre-treatment outcomes, i.e., using
 no covariates.
 
 ``` r
