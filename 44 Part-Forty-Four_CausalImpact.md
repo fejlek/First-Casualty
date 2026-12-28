@@ -114,9 +114,9 @@ $`\mu_t = \mu_{t-1} + \eta_{\mu, t}`$, where
 $`\eta_{\mu, t} \sim N(0, \sigma_\mu^2)`$, i.e., it uses a random walk
 as an individual trend). The term $`\gamma_t`$ denotes a seasonal trend
 ``` math
-\gamma_t =  -\sum_{s = 1}^{S-1} \gamma_{t-s} + \eta_{\gamma, t}
+\gamma_t =  -\sum_{s = 1}^{S-1} \gamma_{t-s} + \eta_{\gamma, t},
 ```
-, where $`S`$ is the number of seasons and
+where $`S`$ is the number of seasons and
 $`\eta_{\gamma, t}\sim N(0, \sigma_\gamma^2)`$. And $`X_t`$ denotes
 covariates, which are assumed to be unaffected by the treatment
 (Brodersen et al. 2015).
