@@ -109,7 +109,7 @@ counterfactual using the *CausalImpact* package
 ``` math
 Y_t =  \mu_t + \gamma_t + X_t\beta + \varepsilon_t,
 ```
-where \$\_t \$ is a local trend (by default
+where $\mu_t$ is a local trend (by default
 $`\mu_t = \mu_{t-1} + \eta_{\mu, t}`$, where
 $`\eta_{\mu, t} \sim N(0, \sigma_\mu^2)`$, i.e., it uses a random walk
 as an individual trend). The term $`\gamma_t`$ denotes a seasonal trend
