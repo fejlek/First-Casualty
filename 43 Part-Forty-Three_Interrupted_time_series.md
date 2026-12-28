@@ -1,23 +1,13 @@
----
-author: Jiří Fejlek
-bibliography: first_casualty.bib
-code_folding: hide
-date: 2025-12-27
-output:
-  md_document:
-    toc: true
-    variant: GFM
-title: "The First Casualty of Statistics: Part Forty Three"
----
+# The First Casualty of Statistics: Part Forty Three
+<big>**Interrupted Time Series**</big>
 
-- [Seatbelts Dataset](#seatbelts-dataset)
-- [ARIMA ITS](#arima-its)
-- [GAM ITS](#gam-its)
-- [References](#references)
+<br/>
+Jiří Fejlek
 
-Interrupted Time Series
+2026-12-27
+<br/>
 
-The core principle of any causal inference method is the potential
+</big> The core principle of any causal inference method is the potential
 outcomes: what would have happened to a given unit under a treatment
 against what would have happened to the same unit without it. Let’s
 assume a unit that receives a treatment. To estimate its counterfactual
@@ -27,7 +17,14 @@ control group is available and all the data we have is the treated
 unit’s history? If this is the case, we can still attempt to recover the
 treatment effect by constructing a counterfactual scenario based on the
 unit’s pre-treatment history. This method is known as the *interrupted
-time series* (ITS) method.
+time series* (ITS) method.</big>
+
+## Table of Contents
+
+- [Seatbelts Dataset](#seatbelts-dataset)
+- [ARIMA ITS](#arima-its)
+- [GAM ITS](#gam-its)
+- [References](#references)
 
 ``` r
 library(tidyr)
@@ -57,20 +54,13 @@ seatbelts <- read.csv('C:/Users/elini/Desktop/first casualty/seatbelts.csv')
 head(seatbelts)
 ```
 
-    ##   DriversKilled drivers front rear   kms PetrolPrice VanKilled law year month
-    ## 1           107    1687   867  269  9059   0.1029718        12   0 1969     1
-    ## 2            97    1508   825  265  7685   0.1023630         6   0 1969     2
-    ## 3           102    1507   806  319  9963   0.1020625        12   0 1969     3
-    ## 4            87    1385   814  407 10955   0.1008733         8   0 1969     4
-    ## 5           119    1632   991  454 11823   0.1010197        10   0 1969     5
-    ## 6           106    1511   945  427 12391   0.1005812        13   0 1969     6
-    ##       time
-    ## 1 1969.000
-    ## 2 1969.083
-    ## 3 1969.167
-    ## 4 1969.250
-    ## 5 1969.333
-    ## 6 1969.417
+    ##   DriversKilled drivers front rear   kms PetrolPrice VanKilled law year month     time
+    ## 1           107    1687   867  269  9059   0.1029718        12   0 1969     1 1969.000
+    ## 2            97    1508   825  265  7685   0.1023630         6   0 1969     2 1969.083
+    ## 3           102    1507   806  319  9963   0.1020625        12   0 1969     3 1969.167
+    ## 4            87    1385   814  407 10955   0.1008733         8   0 1969     4 1969.250
+    ## 5           119    1632   991  454 11823   0.1010197        10   0 1969     5 1969.333
+    ## 6           106    1511   945  427 12391   0.1005812        13   0 1969     6 1969.417
 
 ``` r
 ggplot(seatbelts, aes(x = time, y = DriversKilled)) +
@@ -265,7 +255,7 @@ We see that the fit seems adequate.
 
 ## GAM ITS
 
-When modeling an uninterrupted time series, we are not limited to ARIMA.
+When modeling an interrupted time series, we are not limited to ARIMA.
 For example, we can use generalized additive models (GAM) instead.
 Unlike ARIMA, which models stationary time series using autoregressive
 and moving average elements and handles trends by differencing, GAM
