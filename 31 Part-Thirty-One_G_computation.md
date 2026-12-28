@@ -570,7 +570,7 @@ The biased ATE is computed as follows.
     ## [1] 0.4200007
 
 To get the correct estimate, we first compute the conditional
-distribution of $`X1`$.
+distribution of $`X_1`$.
 
 ``` r
 px1_d0_1 <- mean(X1[D0 == 1])
