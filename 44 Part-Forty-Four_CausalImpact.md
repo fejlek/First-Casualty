@@ -103,9 +103,9 @@ GDP as the control time series.
 ## CausalImpact
 
 Let’s estimate the effect of Brexit on the UK economy by creating a
-counterfactual using the CausalImpact package
+counterfactual using the *CausalImpact* package
 (<https://cran.r-project.org/web/packages/CausalImpact/vignettes/CausalImpact.html>).
-CausalImpact assumes a Bayesian structural time-series model
+*CausalImpact* assumes a Bayesian structural time-series model
 ``` math
 Y_t =  \mu_t + \gamma_t + X_t\beta + \varepsilon_t,
 ```
