@@ -464,7 +464,7 @@ mean((seatbelts$DriversKilled - preds$fit)[170:192])
     ## [1] -23.03616
 
 ``` r
-# cumulative temporal treatment effect
+# cumulative treatment effect
 sum((seatbelts$DriversKilled - preds$fit)[170:192])
 ```
 
