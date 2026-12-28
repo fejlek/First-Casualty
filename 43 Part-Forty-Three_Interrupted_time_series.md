@@ -154,9 +154,42 @@ grid.arrange(carima_plot$forecast)
 
 ![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-5-1.png)<!-- -->
 
-We see that its inclusion did not substantially change the fit. The
-parameters of ARIMA can be obtained as follows (*CausalArima* determines
-them automatically).
+We see that its inclusion did not substantially change the predictions.
+Now, the plot provided by *CausalArima* shows the fit only for the last
+few pre-treatment periods, so let us plot the entire time series to
+assess the overall fit.
+
+``` r
+pre_fitted <- as.numeric(fitted(carima$model))
+post_forecast <- as.numeric(carima$forecast)
+
+plot_data <- data.frame(
+  date = carima$dates,
+  observed = as.numeric(carima$y),
+  predicted = c(pre_fitted, post_forecast),
+  lower = c(rep(NA, length(pre_fitted)), as.numeric(carima$forecast_lower)),
+  upper = c(rep(NA, length(pre_fitted)), as.numeric(carima$forecast_upper))
+)
+
+ggplot(plot_data, aes(x = date)) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), fill = "steelblue", alpha = 0.25, na.rm = TRUE) +
+  geom_line(aes(y = observed, color = "Observed"), linewidth = 0.75, alpha = 0.6) +
+  geom_line(aes(y = predicted, color = "Model Fit / Counterfactual"), linewidth = 1) +
+  geom_vline(xintercept = as.numeric(carima$int.date), linetype = "dotted", color = "red", linewidth = 0.8) +
+  scale_color_manual(values = c("Observed" = "black", "Model Fit / Counterfactual" = "steelblue")) +
+  theme_minimal() +
+  labs(
+    x = "Year",
+    y = "Drivers Killed",
+    color = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-6-1.png)<!-- -->
+
+The parameters of ARIMA can be obtained as follows (*CausalArima*
+determines them automatically).
 
 ``` r
 summary_carima <-impact(carima)
@@ -216,13 +249,13 @@ impact_p <- plot(carima, type="impact")
 grid.arrange(impact_p$impact$point_effect) 
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-8-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-9-1.png)<!-- -->
 
 ``` r
 grid.arrange(impact_p$impact$cumulative_effect)
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-8-2.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-9-2.png)<!-- -->
 
 We see that the treatment effect is not significant point-wise, but the
 cumulative treatment effect and the average temporal treatment effect
@@ -237,19 +270,19 @@ residuals <- plot(carima, type="residuals")
 grid.arrange(residuals$residuals$ACF)
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-9-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-10-1.png)<!-- -->
 
 ``` r
 grid.arrange(residuals$residuals$PACF) 
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-9-2.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-10-2.png)<!-- -->
 
 ``` r
 grid.arrange(residuals$residuals$QQ_plot)
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-9-3.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-10-3.png)<!-- -->
 
 We see that the fit seems adequate.
 
@@ -302,7 +335,7 @@ library(gratia)
 draw(seatbelts_gam, residuals = TRUE)
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-11-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-12-1.png)<!-- -->
 
 Notice that we decomposed the time series into two trends: the overall
 trend and cyclic seasonal trend. However, we see that the overall trend
@@ -343,7 +376,7 @@ summary(seatbelts_gam)
 draw(seatbelts_gam, residuals = TRUE)
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-13-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-14-1.png)<!-- -->
 
 We see that adding *PetrolPrice* to the model significantly simplified
 it. This will make the extrapolation much more reliable. Let us check
@@ -353,25 +386,25 @@ the fit.
 appraise(seatbelts_gam)
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-14-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
 plot(seatbelts$c.month[1:169] ,residuals(seatbelts_gam), xlab = 'Time',ylab = 'Residuals')
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-15-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-16-1.png)<!-- -->
 
 ``` r
 acf(residuals(seatbelts_gam), main = '')
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-16-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-17-1.png)<!-- -->
 
 ``` r
 pacf(residuals(seatbelts_gam), main = '')
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-16-2.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-17-2.png)<!-- -->
 
 We see that the GAM model fits the data quite well. We also notice the
 residuals are still slightly autocorrelated, so we can check whether
@@ -402,31 +435,31 @@ We see that it indeed does, slightly. Let’s check the updated model.
 draw(seatbelts_gamm_AR1$gam, residuals = TRUE)
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-18-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-19-1.png)<!-- -->
 
 ``` r
 appraise(seatbelts_gamm_AR1$gam)
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-19-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-20-1.png)<!-- -->
 
 ``` r
 plot(seatbelts$c.month[1:169] ,residuals(seatbelts_gamm_AR1$lme,type = 'normalized'), xlab = 'Time',ylab = 'Residuals')
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-20-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-21-1.png)<!-- -->
 
 ``` r
 acf(residuals(seatbelts_gamm_AR1$lme,type = 'normalized'), main = '')
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-21-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-22-1.png)<!-- -->
 
 ``` r
 pacf(residuals(seatbelts_gamm_AR1$lme,type = 'normalized'), main = '')
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-21-2.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-22-2.png)<!-- -->
 
 The fit improved only a bit. Overall, the model seems well specified.
 Finally, we can estimate the counterfactual using our GAM model.
@@ -441,20 +474,20 @@ plot_data$upper <- preds$fit + 1.96 * preds$se.fit
 
 ggplot(plot_data, aes(x = time)) +
   geom_vline(xintercept = 1983.083, color = "red", linetype = "dashed", linewidth = 0.8) +
-  # 95% Confidence Interval
   geom_ribbon(aes(ymin = lower, ymax = upper), fill = "steelblue", alpha = 0.25) +
-  # Actual values
-  geom_line(aes(y = DriversKilled), color = "black", alpha = 0.6, size = 0.75) +
-  # GAM predicted fit
-  geom_line(aes(y = fit), color = "steelblue", linewidth = 1) +
+  geom_line(aes(y = DriversKilled, color = "Observed"), alpha = 0.6, size = 0.75) +
+  geom_line(aes(y = fit, color = "Model Fit / Counterfactual"), linewidth = 1) +
+  scale_color_manual(values = c("Observed" = "black", "Model Fit / Counterfactual" = "steelblue")) +
+  theme_minimal() +
   labs(
-    x = "Date",
-    y = "Drivers Killed"
+    x = "Year",
+    y = "Drivers Killed",
+    color = NULL
   ) +
-  theme_minimal()
+  theme(legend.position = "bottom")
 ```
 
-![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-22-1.png)<!-- -->
+![](Part-Forty-Three_files/figure-GFM/unnamed-chunk-23-1.png)<!-- -->
 
 ``` r
 # average temporal treatment effect
