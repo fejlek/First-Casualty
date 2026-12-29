@@ -370,7 +370,7 @@ plot(asyn)
 
 We got almost the same result.
 
-# Difference-in-Differences
+## Difference-in-Differences
 
 Let us also use a DID estimate.
 
